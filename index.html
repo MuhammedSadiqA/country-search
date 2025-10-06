@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+
+<body>
+    <div style="min-height: 100vh;" class="bg-dark d-flex justify-content-center align-items-center
+    p-5 flex-column">
+        <h1 class="text-primary">KNOW MORE ABOUT COUNTRIES!!!</h1>
+        <div class="d-flex my-5 w-25">
+            <input id="userInput" type="text" class="form-control me-2">
+            <button onclick="generateCountry()" class="btn text-white border">
+                Click here
+            </button>
+        </div>
+        <div id="output">
+            <!-- card bootstrap -->
+        </div>
+    </div>
+</body>
+<script>
+    const generateCountry = async () => {
+        const countryName = userInput.value
+        if (countryName) {
+            const response = await fetch(`https://restcountries.com/v3.1/name/${countryName}?fullText=true`)
+            if (response.status == 200) {
+                const result = await response.json()
+                const countryDetails = result[0]
+                output.innerHTML+=`
+                <div class="card" style="width: 18rem;">
+                <img src="${countryDetails.flags.png}" class="card-img-top" alt="${countryDetails.flags.alt}">
+                <div class="card-body">
+                    <h5 class="card-title">${countryDetails.name.common}</h5>
+                </div>
+                <ul class="list-group list-group-flush text-center">
+                    <li class="list-group-item">Capital :${countryDetails.capital}</li>
+                    <li class="list-group-item">Population :${countryDetails.population}</li>
+                    <li class="list-group-item">TimeZone :${countryDetails.timezones}</li>
+                    <li class="list-group-item">Continent :${countryDetails.continents}</li>
+
+
+                </ul>
+                <div class="card-body text-center">
+                    <a href="#" class="card-link">Click Here to open in Map</a>
+                </div>
+            </div>
+                `
+            }else {
+            userInput.value=""
+            alert("Enter Country Name... Try with another!!!")
+          }
+        }else{x
+            alert("Please Fill the form")
+        }
+    }
+generateCountry()
+    
+</script>
+
+</html>
